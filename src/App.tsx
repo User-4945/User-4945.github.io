@@ -276,10 +276,18 @@ function App() {
             <div><p className="kicker">Development log</p><h2>Latest updates.</h2></div>
             <p>Release notes and project announcements will be collected here as they become available.</p>
           </div>
-          <div className="empty-state glass-card reveal">
-            <div className="empty-icon"><Icon name="spark" /></div>
-            <div><span className="status-badge"><i /> Watching for updates</span><h3>Project updates will appear here.</h3><p>No verified announcements are available yet.</p></div>
-          </div>
+          <article className="update-card glass-card reveal">
+            <div className="update-rail" aria-hidden="true"><span /><i /></div>
+            <div className="update-content">
+              <div className="update-meta">
+                <span className="project-label"><Icon name="desktop" /> Rclone Mission Control</span>
+                <span className="status-badge"><i /> In development</span>
+              </div>
+              <p className="update-version">Version 0.2.0</p>
+              <h3>Rclone Mission Control v0.2.0 is in development.</h3>
+              <p>Work is underway on the next version of Rclone Mission Control. More details will be shared when they are verified.</p>
+            </div>
+          </article>
         </section>
       </main>
 
