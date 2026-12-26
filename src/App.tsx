@@ -28,14 +28,14 @@ function Icon({ name, ...props }: { name: IconName } & SVGProps<SVGSVGElement>) 
 
 const projects = [
   { name: 'The Spare Room', category: 'Roblox Horror Game', description: 'An atmospheric Roblox horror experience featuring mysteries, interactive gameplay, and seasonal content.', icon: 'game' as IconName, code: 'TSR', accent: 'violet' },
-  { name: 'Riddle Diddle Classic', category: 'Interactive Riddle Website', description: 'The classic Riddle Diddle experience, featuring interactive riddles and brain-teasing challenges.', icon: 'riddle' as IconName, code: 'RDC', accent: 'cyan' },
-  { name: 'Riddle Diddle Preview', category: 'Experimental Riddle Platform', description: 'A preview environment for developing and testing new Riddle Diddle features.', icon: 'flask' as IconName, code: 'RDP', accent: 'blue' },
+  { name: 'Riddle Fiddle Classic', category: 'Interactive Riddle Website', description: 'The classic Riddle Fiddle experience, featuring interactive riddles and brain-teasing challenges.', icon: 'riddle' as IconName, code: 'RFC', accent: 'cyan' },
+  { name: 'Riddle Fiddle', category: 'Experimental Riddle Platform', description: 'A preview environment for developing and testing new Riddle Fiddle features.', icon: 'flask' as IconName, code: 'RF', accent: 'blue' },
   { name: 'Rclone Mission Control', category: 'Open-Source Windows Application', description: 'A Windows desktop companion for Rclone, designed to simplify remote management, monitoring, mount diagnostics, and configuration workflows.', icon: 'desktop' as IconName, code: 'RMC', accent: 'indigo' },
 ];
 
 const aiTools = [
   { name: 'ChatGPT / Codex', role: 'Coordination and The Spare Room development.', status: 'Coordination', symbol: '◈', tone: 'blue' },
-  { name: 'Claude', role: 'Riddle Diddle Classic and Riddle Diddle Preview.', status: 'Development', symbol: 'C', tone: 'amber' },
+  { name: 'Claude', role: 'Riddle Fiddle Classic and Riddle Fiddle.', status: 'Development', symbol: 'C', tone: 'amber' },
   { name: 'Antigravity', role: 'Technical audits and development.', status: 'Audit', symbol: 'A', tone: 'purple' },
   { name: 'OpenCode + Qwen 3.5', role: 'Primary local coding agent.', status: 'Local', symbol: 'Q', tone: 'green' },
   { name: 'OpenCode + DeepSeek Free', role: 'Cloud coding backup.', status: 'Backup', symbol: 'D', tone: 'cyan' },
