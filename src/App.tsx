@@ -27,10 +27,10 @@ function Icon({ name, ...props }: { name: IconName } & SVGProps<SVGSVGElement>) 
 }
 
 const projects = [
-  { name: 'The Spare Room', category: 'Roblox Horror Game', description: 'An atmospheric Roblox horror experience featuring mysteries, interactive gameplay, and seasonal content.', icon: 'game' as IconName, code: 'TSR', accent: 'violet' },
-  { name: 'Riddle Fiddle Classic', category: 'Interactive Riddle Website', description: 'The classic Riddle Fiddle experience, featuring interactive riddles and brain-teasing challenges.', icon: 'riddle' as IconName, code: 'RFC', accent: 'cyan' },
-  { name: 'Riddle Fiddle', category: 'Experimental Riddle Platform', description: 'A preview environment for developing and testing new Riddle Fiddle features.', icon: 'flask' as IconName, code: 'RF', accent: 'blue' },
-  { name: 'Rclone Mission Control', category: 'Open-Source Windows Application', description: 'A Windows desktop companion for Rclone, designed to simplify remote management, monitoring, mount diagnostics, and configuration workflows.', icon: 'desktop' as IconName, code: 'RMC', accent: 'indigo' },
+  { name: 'The Spare Room', category: 'Roblox Horror Game', description: 'An atmospheric Roblox horror experience featuring mysteries, interactive gameplay, and seasonal content.', icon: 'game' as IconName, code: 'TSR', accent: 'violet', technologies: ['JavaScript', 'Roblox'], github: 'https://github.com/User-4945/the-spare-room' },
+  { name: 'Riddle Fiddle Classic', category: 'Interactive Riddle Website', description: 'The classic Riddle Fiddle experience, featuring interactive riddles and brain-teasing challenges.', icon: 'riddle' as IconName, code: 'RFC', accent: 'cyan', technologies: ['HTML', 'JavaScript', 'CSS'], github: 'https://github.com/User-4945/riddle-fiddle-classic', live: 'https://riddle-diddle-classic.vercel.app' },
+  { name: 'Riddle Fiddle', category: 'Experimental Riddle Platform', description: 'A preview environment for developing and testing new Riddle Fiddle features.', icon: 'flask' as IconName, code: 'RF', accent: 'blue', technologies: ['HTML', 'JavaScript', 'CSS'], github: 'https://github.com/User-4945/riddle-fiddle', live: 'https://riddle-diddle-preview.vercel.app' },
+  { name: 'Rclone Mission Control', category: 'Open-Source Windows Application', description: 'A Windows desktop companion for Rclone, designed to simplify remote management, monitoring, mount diagnostics, and configuration workflows.', icon: 'desktop' as IconName, code: 'RMC', accent: 'indigo', technologies: ['PowerShell', 'C#', 'HTML'], github: 'https://github.com/User-4945/rclone-mission-control', live: 'https://user-4945.github.io/rclone-mission-control/' },
 ];
 
 const aiTools = [
@@ -187,8 +187,15 @@ function App() {
                   <h3>{project.name}</h3>
                   <p>{project.description}</p>
                   <div className="project-footer">
+                    <div className="tech-stack" aria-label={`${project.name} technologies`}>
+                      {project.technologies.map((technology) => <span key={technology}>{technology}</span>)}
+                    </div>
                     <span className="verification"><Icon name="check" /> Details provided</span>
-                    <button className="text-button" type="button" onClick={() => setSelectedProject(index)}>Project details <Icon name="arrow" /></button>
+                    <div className="project-actions">
+                      <button className="text-button" type="button" onClick={() => setSelectedProject(index)}>Project details</button>
+                      <a className="project-link" href={project.github} target="_blank" rel="noopener noreferrer" aria-label={`${project.name} GitHub repository`}><Icon name="github" /> Code</a>
+                      {'live' in project && project.live && <a className="project-link" href={project.live} target="_blank" rel="noopener noreferrer" aria-label={`Open ${project.name}`}><Icon name="web" /> Live</a>}
+                    </div>
                   </div>
                 </div>
               </article>
@@ -307,7 +314,14 @@ function App() {
             <p className="project-category">{projects[selectedProject].category}</p>
             <h2 id="project-modal-title">{projects[selectedProject].name}</h2>
             <p>{projects[selectedProject].description}</p>
-            <div className="modal-meta"><span><Icon name="check" /> Project information verified from the supplied brief</span><span>Links and technologies are omitted until verified.</span></div>
+            <div className="modal-tech tech-stack">
+              {projects[selectedProject].technologies.map((technology) => <span key={technology}>{technology}</span>)}
+            </div>
+            <div className="modal-meta"><span><Icon name="check" /> Project details and public links verified</span><span>Technology labels come from the public repository language data.</span></div>
+            <div className="modal-actions">
+              <a className="button secondary" href={projects[selectedProject].github} target="_blank" rel="noopener noreferrer"><Icon name="github" /> View repository</a>
+              {'live' in projects[selectedProject] && projects[selectedProject].live && <a className="button primary" href={projects[selectedProject].live} target="_blank" rel="noopener noreferrer"><Icon name="web" /> Open project</a>}
+            </div>
           </div>
         </div>
       )}

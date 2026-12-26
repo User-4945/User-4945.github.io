@@ -152,12 +152,19 @@ h1 { max-width: 690px; margin-bottom: 24px; font-size: clamp(3rem, 6vw, 5.4rem);
 .project-body h3 { margin-bottom: 13px; font-size: 1.45rem; line-height: 1.1; letter-spacing: -.03em; }
 .project-body > p:not(.project-category) { margin: 0; color: var(--text-muted); font-size: .88rem; line-height: 1.63; }
 .project-footer { margin-top: auto; padding-top: 25px; display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+.tech-stack { display: flex; flex-wrap: wrap; gap: 7px; }
+.tech-stack span { padding: 6px 9px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface-soft); color: var(--text-muted); font-size: .65rem; font-weight: 700; }
 .verification { display: flex; align-items: center; gap: 6px; color: var(--text-muted); font-size: .66rem; }
 .verification svg { width: 14px; color: var(--green); }
+.project-actions { width: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .text-button { padding: 0; display: inline-flex; align-items: center; gap: 7px; border: 0; background: transparent; color: var(--text-soft); font-size: .78rem; font-weight: 800; cursor: pointer; }
 .text-button svg { width: 16px; transition: transform .2s; }
 .text-button:hover { color: var(--cyan); }
 .text-button:hover svg { transform: translateX(3px); }
+.project-link { min-height: 34px; padding: 0 10px; display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--border); border-radius: 9px; background: var(--surface-soft); color: var(--text-muted); font-size: .7rem; font-weight: 800; transition: background .2s, color .2s, transform .2s; }
+.project-link:first-of-type { margin-left: auto; }
+.project-link:hover { transform: translateY(-2px); background: var(--surface-hover); color: var(--text); }
+.project-link svg { width: 15px; }
 
 .interests-strip { border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); background: var(--surface-soft); overflow: hidden; }
 .strip-inner { min-height: 68px; display: flex; align-items: center; gap: 22px; white-space: nowrap; }
@@ -256,9 +263,12 @@ footer { margin-top: 25px; padding: 34px 0 45px; border-top: 1px solid var(--bor
 .modal-art span { position: absolute; right: 8px; bottom: 7px; font: 700 .5rem 'Segoe UI Variable Display', 'Segoe UI', sans-serif; color: var(--text-muted); }
 .project-modal h2 { margin-bottom: 15px; font-size: 2rem; }
 .project-modal > p:not(.project-category) { color: var(--text-muted); }
+.modal-tech { margin-top: 22px; }
 .modal-meta { margin-top: 24px; padding: 17px; display: grid; gap: 10px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface-soft); color: var(--text-muted); font-size: .68rem; }
 .modal-meta span { display: flex; align-items: center; gap: 8px; }
 .modal-meta svg { width: 15px; color: var(--green); }
+.modal-actions { margin-top: 20px; display: flex; gap: 10px; }
+.modal-actions .button { flex: 1; }
 @keyframes fade-in { from { opacity: 0; } }
 @keyframes modal-in { from { opacity: 0; transform: translateY(15px) scale(.98); } }
 
@@ -329,6 +339,7 @@ footer { margin-top: 25px; padding: 34px 0 45px; border-top: 1px solid var(--bor
   .project-card { min-height: 0; }
   .project-art { min-height: 200px; }
   .project-body { min-height: 280px; }
+  .project-link:first-of-type { margin-left: 0; }
   .strip-inner { gap: 15px; overflow: hidden; }
   .ai-grid { grid-template-columns: 1fr; }
   .ai-card.featured { grid-column: span 1; grid-template-columns: 44px 1fr; align-items: start; }
@@ -344,6 +355,7 @@ footer { margin-top: 25px; padding: 34px 0 45px; border-top: 1px solid var(--bor
   .footer-inner { grid-template-columns: 1fr; justify-items: center; }
   .footer-links { justify-self: center; }
   .project-modal { padding: 28px 22px; }
+  .modal-actions { flex-direction: column; }
 }
 
 @media (prefers-reduced-motion: reduce) {
